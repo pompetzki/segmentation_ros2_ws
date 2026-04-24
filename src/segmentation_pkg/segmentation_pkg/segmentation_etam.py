@@ -132,7 +132,6 @@ class SegmentationNode(Node):
             image=color_image, 
             prompt=self.prompt
         )
-        tr.cuda.synchronize() # Wait for GPU to actually finish
         toc = time.time()
         self.get_logger().info(f"Segmentation completed for image at time {segmented_mask_array.shape} with {segmented_mask_array.dtype} dtype in {toc - tic:.3f} seconds")
 
