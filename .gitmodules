@@ -1,0 +1,6 @@
+[submodule "src/segmentation_pkg/third_party/REALTIME_SAM2"]
+	path = src/segmentation_pkg/third_party/REALTIME_SAM2
+	url = git@github.com:robrosinc/REALTIME_SAM2.git
+[submodule "src/segmentation_pkg/third_party/segment-anything"]
+	path = src/segmentation_pkg/third_party/segment-anything
+	url = git@github.com:facebookresearch/segment-anything.git
