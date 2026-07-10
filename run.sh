@@ -3,15 +3,18 @@
 # 1. Setup Variables
 BUILD_MODE="FALSE"
 VISUALIZER="FALSE"
-METHODS=("sam1" "etam")
-SELECTED_METHOD="etam"
+METHODS=("sam1" "etam" "sam3")
+SELECTED_METHOD="sam3"
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 WORKING_DIR="$SCRIPT_DIR"
 
-CONDA_ROBROS_ENV="segment_ros2_env"
+# CONDA_ROBROS_ENV="segment_ros2_env"
+CONDA_ROBROS_ENV="sam3_ros2_env"
 CONDA_BASE=$(conda info --base 2>/dev/null || echo "$HOME/anaconda3")
 CONDA_INIT_PATH="$CONDA_BASE/etc/profile.d/conda.sh"
+
+export ROS_DOMAIN_ID=94
 
 # 2. Parse command-line arguments
 while [[ $# -gt 0 ]]; do
@@ -89,9 +92,11 @@ fi
 # 7. Run Launch files
 echo "Launching Segmentation ROS 2 node with method: $SELECTED_METHOD ..."
 if [ "$SELECTED_METHOD" = "sam1" ]; then
-    ros2 launch segmentation_pkg launch.py etam:=False visualizer:=$VISUALIZER
+    ros2 launch segmentation_pkg launch.py segmentor:=sam1 visualizer:=$VISUALIZER
 elif [ "$SELECTED_METHOD" = "etam" ]; then
-    ros2 launch segmentation_pkg launch.py etam:=True visualizer:=$VISUALIZER
+    ros2 launch segmentation_pkg launch.py segmentor:=etam visualizer:=$VISUALIZER
+elif [ "$SELECTED_METHOD" = "sam3" ]; then
+    ros2 launch segmentation_pkg launch.py segmentor:=sam3 visualizer:=$VISUALIZER
 fi
 
 

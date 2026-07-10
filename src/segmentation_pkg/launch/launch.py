@@ -1,12 +1,12 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch.conditions import IfCondition, UnlessCondition
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    etam_arg = LaunchConfiguration('etam')
+    segmentor_arg = LaunchConfiguration('segmentor')
     visualizer_arg = LaunchConfiguration('visualizer')
 
     sam1_node = Node(
@@ -14,16 +14,29 @@ def generate_launch_description():
         executable='sam1_segmentator',
         name='sam1_node',
         output='screen',
-        condition=UnlessCondition(etam_arg),
+        condition=IfCondition(
+            PythonExpression(["'", segmentor_arg, "' == 'sam1'"])
+        ),
     )
-
     etam_node = Node(
         package='segmentation_pkg',
         executable='etam_segmentator',
         name='etam_node',
         output='screen',
-        condition=IfCondition(etam_arg),
+        condition=IfCondition(
+            PythonExpression(["'", segmentor_arg, "' == 'etam'"])
+        ),
     )
+    sam3_node = Node(
+        package='segmentation_pkg',
+        executable='sam3_segmentator',
+        name='sam3_node',
+        output='screen',
+        condition=IfCondition(
+            PythonExpression(["'", segmentor_arg, "' == 'sam3'"])
+        ),
+    )
+
     
     visualizer_node = Node(
         package='segmentation_pkg',
@@ -33,10 +46,15 @@ def generate_launch_description():
     )
     return LaunchDescription([
         DeclareLaunchArgument(
-            'etam',
-            default_value='True',
-            description='Specify whether to use the ETAM (dynamic) segmentation node instead of the SAM1 (static) segmentation node.',
+            'segmentor',
+            default_value='etam',
+            choices=['sam1', 'etam', 'sam3'],
+            description=(
+                'Which segmentation node to launch: '
+                "'sam1' (static), 'etam' (dynamic), or 'sam3' (dynamic)."
+            ),
         ),
+
         DeclareLaunchArgument(
             'visualizer',
             default_value='False',
@@ -44,5 +62,6 @@ def generate_launch_description():
         ),
         sam1_node,
         etam_node,
+        sam3_node,
         visualizer_node
     ])

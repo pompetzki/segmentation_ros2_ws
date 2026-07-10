@@ -1,3 +1,4 @@
 from segmentation_pkg.segmenter.base import BaseSegmenter
 from segmentation_pkg.segmenter.static_sam1 import SAM1Segmenter
 from segmentation_pkg.segmenter.online_etam import ETAMSegmenter
+from segmentation_pkg.segmenter.online_sam3 import SAM3Segmenter

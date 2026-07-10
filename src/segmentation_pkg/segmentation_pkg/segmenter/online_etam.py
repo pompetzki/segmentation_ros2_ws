@@ -11,7 +11,7 @@ import segmentation_pkg.segmenter.base as base
 
 MODEL_CFG_SUFFIX = "configs/efficienttam/efficienttam_ti_512x512.yaml"
 CHECKPOINTS_SUFFIX = "../checkpoints/efficienttam_ti_512x512.pt"
-LOGIT_THRESHOLD = 0.5
+LOGIT_THRESHOLD = 3.0
 
 class ETAMSegmenter(base.BaseSegmenter):
     def __init__(
