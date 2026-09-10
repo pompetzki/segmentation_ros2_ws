@@ -3,15 +3,14 @@
 # 1. Setup Variables
 BUILD_MODE="FALSE"
 VISUALIZER="FALSE"
-METHODS=("sam1" "etam" "sam3")
-SELECTED_METHOD="sam3"
+METHODS=("sam1" "etam")
+SELECTED_METHOD="etam"
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
 WORKING_DIR="$SCRIPT_DIR"
 
-# CONDA_ROBROS_ENV="segment_ros2_env"
-CONDA_ROBROS_ENV="sam3_ros2_env"
-CONDA_BASE=$(conda info --base 2>/dev/null || echo "$HOME/anaconda3")
+CONDA_ROBROS_ENV="segmentation_ros2_env"
+CONDA_BASE=$(conda info --base 2>/dev/null || echo "$HOME/miniconda3")
 CONDA_INIT_PATH="$CONDA_BASE/etc/profile.d/conda.sh"
 
 export ROS_DOMAIN_ID=94
@@ -95,8 +94,6 @@ if [ "$SELECTED_METHOD" = "sam1" ]; then
     ros2 launch segmentation_pkg launch.py segmentor:=sam1 visualizer:=$VISUALIZER
 elif [ "$SELECTED_METHOD" = "etam" ]; then
     ros2 launch segmentation_pkg launch.py segmentor:=etam visualizer:=$VISUALIZER
-elif [ "$SELECTED_METHOD" = "sam3" ]; then
-    ros2 launch segmentation_pkg launch.py segmentor:=sam3 visualizer:=$VISUALIZER
 fi
 
 

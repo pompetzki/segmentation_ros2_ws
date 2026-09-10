@@ -18,7 +18,7 @@ from typing import Optional
 from my_custom_msgs.msg import ImageList
 
 SUB_SEG_TOPIC = '/segmentation_node/segmentation_masks'
-SUB_CAM_TOPIC = '/zed/zed_node/rgb/color/rect/image'
+SUB_CAM_TOPIC = '/camera/camera/color/image_raw'
 
 COLORTABLE = [
     (255, 0, 0),    # Red

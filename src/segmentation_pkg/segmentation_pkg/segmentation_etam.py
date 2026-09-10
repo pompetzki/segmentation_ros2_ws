@@ -30,7 +30,7 @@ INPUT_PROMPT = {
         [[282, 287]], [[378, 288]], [[470, 288]], [[561, 293]], [[650, 294]]
     ])
 }
-CAMERA_TOPIC = "/zed/zed_node/rgb/color/rect/image"
+CAMERA_TOPIC = "/camera/camera/color/image_raw"
 PUBLISH_TOPIC = '/segmentation_node/segmentation_masks'
 
 class SegmentationNode(Node):

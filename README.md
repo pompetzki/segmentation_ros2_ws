@@ -11,5 +11,5 @@
 
 ### 3. Build and launch
 ```bash
-    ./run.sh --build -r -v
+    ./run.sh --build -v
 ```

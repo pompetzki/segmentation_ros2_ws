@@ -24,7 +24,6 @@ setup(
             'console_scripts': [
                     'sam1_segmentator = segmentation_pkg.segmentation_sam1:main',
                     'etam_segmentator = segmentation_pkg.segmentation_etam:main',
-                    'sam3_segmentator = segmentation_pkg.segmentation_sam3:main',
                     'visualizer = segmentation_pkg.visualizer:main',
             ],
     },

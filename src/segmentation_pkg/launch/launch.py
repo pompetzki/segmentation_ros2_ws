@@ -27,17 +27,7 @@ def generate_launch_description():
             PythonExpression(["'", segmentor_arg, "' == 'etam'"])
         ),
     )
-    sam3_node = Node(
-        package='segmentation_pkg',
-        executable='sam3_segmentator',
-        name='sam3_node',
-        output='screen',
-        condition=IfCondition(
-            PythonExpression(["'", segmentor_arg, "' == 'sam3'"])
-        ),
-    )
 
-    
     visualizer_node = Node(
         package='segmentation_pkg',
         executable='visualizer',
@@ -48,10 +38,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'segmentor',
             default_value='etam',
-            choices=['sam1', 'etam', 'sam3'],
+            choices=['sam1', 'etam'],
             description=(
                 'Which segmentation node to launch: '
-                "'sam1' (static), 'etam' (dynamic), or 'sam3' (dynamic)."
+                "'sam1' (static), 'etam' (dynamic)."
             ),
         ),
 
@@ -62,6 +52,5 @@ def generate_launch_description():
         ),
         sam1_node,
         etam_node,
-        sam3_node,
         visualizer_node
     ])

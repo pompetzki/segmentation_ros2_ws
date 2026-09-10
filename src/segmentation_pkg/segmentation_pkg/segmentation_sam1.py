@@ -52,7 +52,7 @@ class SegmentationNode(Node):
             self.initial_prompt = INPUT_PROMPT["point_coords"]
 
         if camera_topic is None:
-            camera_topic = "/zed/zed_node/rgb/color/rect/image"
+            camera_topic = "/camera/camera/color/image_raw"
         self.camera_topic = camera_topic
         self.get_logger().info(f"Subscribing to camera topic: {self.camera_topic}")
 

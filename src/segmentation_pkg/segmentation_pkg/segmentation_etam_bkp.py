@@ -27,7 +27,7 @@ INPUT_PROMPT = {
     ])
 }
 PUBLISH_TOPIC = '/segmentation_node/segmentation_masks'
-CAMERA_TOPIC = "/zed/zed_node/rgb/color/rect/image"
+CAMERA_TOPIC = "/camera/camera/color/image_raw"
 
 class SegmentationNode(Node):
     def __init__(
